@@ -37,7 +37,7 @@ export default {
     const cors = SITES.includes(origin) ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'Authorization, Accept, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, PATCH', 'Access-Control-Max-Age': '86400', Vary: 'Origin' } : {};
     const out = (o, status = 200) => Response.json(o, { status, headers: { ...cors, 'Cache-Control': 'no-store' } });
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/') return out({ service: 'alaqel-login', ready: !!env.GITHUB_TOKEN && [...users(env).values()].some(p => p.length >= MIN) });
+    if (url.pathname === '/') return out({ service: 'alaqel-login', token: !!env.GITHUB_TOKEN, users: [...users(env).values()].filter(p => p.length >= MIN).length });
     if (!cors['Access-Control-Allow-Origin']) return out({ error: 'origin' }, 403);
     if (!env.GITHUB_TOKEN) return out({ error: 'setup' }, 424);
 

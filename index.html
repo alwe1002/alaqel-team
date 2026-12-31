@@ -302,7 +302,7 @@ function brand(){document.documentElement.style.setProperty('--c',colors.some(c=
  $('foot').innerHTML=`<div class="so">${links().filter(l=>l[2]).reverse().map(l=>`<a href="${l[2]}" target="_blank" rel="noopener" aria-label="${l[0]}">${ico(ci[l[0]])}</a>`).join('')}</div><div class="fc"><p class="nm">فريق شباب العاقل الرياضي</p><p>تأسس عام 1982 م</p></div><svg class="fm" viewBox="0 0 180 66" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 62L40 24L54 36L90 5L126 38L138 28L176 62M30 54L54 46L66 52L92 42L116 52L148 50"/></svg>`}
 /* النشر: تعديل واحد يُحفظ في GitHub، ثم يحدّث GitHub Pages الموقع للجميع */
 /* رابط خدمة الدخول بكلمة المرور (worker). فارغ = الدخول برمز GitHub فقط */
-const LOGIN='';
+const LOGIN='https://alaqel-team.alwe9748.workers.dev';
 const REPO='alwe1002/alaqel-team',KEY='alaqel-token',site=()=>location.href.split('#')[0];
 const key=v=>{try{return v===undefined?localStorage.getItem(KEY):v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{return null}};
 const cut=t=>{const a=t.indexOf('id="data">')+10;return[t.slice(0,a),t.slice(a,t.indexOf('<\/script>',a)),t.slice(t.indexOf('<\/script>',a))]};
