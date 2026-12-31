@@ -4,8 +4,10 @@ const enc = new TextEncoder();
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 const mac = async (key, text) => b64(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), enc.encode(text)));
 const same = async (a, b) => { const k = crypto.randomUUID(), [x, y] = await Promise.all([mac(k, a), mac(k, b)]); return x === y };
-const name = u => String(u ?? '').trim().normalize('NFC').toLowerCase();
-const users = env => new Map(String(env.USERS || '').split(/[\s,،]+/).filter(x => x.indexOf(':') > 0).map(x => [name(x.slice(0, x.indexOf(':'))), x.slice(x.indexOf(':') + 1)]));
+// لوحات مفاتيح الهاتف تضيف مسافات وعلامات خفية وأرقامًا عربية، فتُوحَّد في الإعداد وعند الدخول
+const clean = t => String(t ?? '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[‐-―−]/g, '-').replace(/["'“”‘’`]/g, '');
+const name = u => clean(u).trim().toLowerCase();
+const users = env => new Map(clean(env.USERS).split(/[\s,،]+/).filter(x => x.indexOf(':') > 0).map(x => [name(x.slice(0, x.indexOf(':'))), x.slice(x.indexOf(':') + 1)]));
 // تغيير كلمة مرور المشرف أو حذفه يُنهي جلساته فورًا
 const sign = (env, u, pass, exp) => mac(env.GITHUB_TOKEN + '\n' + pass, u + '\n' + exp);
 
@@ -43,7 +45,7 @@ export default {
 
     if (url.pathname === '/login' && q.method === 'POST') {
       let b; try { b = await q.json() } catch { return out({ error: 'bad' }, 400) }
-      const u = name(b.user).slice(0, 60), given = String(b.pass ?? '').slice(0, 200);
+      const u = name(b.user).slice(0, 60), typed = clean(b.pass).replace(/\s/g, '').slice(0, 200), given = typed.toLowerCase().startsWith(u + ':') ? typed.slice(u.length + 1) : typed;
       for (const key of ['ip:' + q.headers.get('CF-Connecting-IP'), 'u:' + u]) if (!(await env.LIMIT.limit({ key })).success) return out({ error: 'slow' }, 429);
       const pass = users(env).get(u);
       if (!await same(given, pass ?? crypto.randomUUID())) return out({ error: 'login' }, 401);
