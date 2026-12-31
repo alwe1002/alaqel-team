@@ -1,0 +1,13 @@
+{
+  "name": "alaqel-login",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.36.0" },
+  "cloudflare": {
+    "bindings": {
+      "GITHUB_TOKEN": { "description": "رمز GitHub الذي يبدأ بـ `github_pat_` وله صلاحية Contents: Read and write على alaqel-team" },
+      "USERS": { "description": "المشرفون بهذا الشكل: `ali:password1 salem:password2`. كلمة المرور 10 أحرف أو أكثر، دون مسافات أو فواصل" }
+    }
+  }
+}

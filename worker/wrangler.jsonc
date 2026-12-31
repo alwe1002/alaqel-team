@@ -1,0 +1,7 @@
+{
+  "name": "alaqel-login",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1982", "simple": { "limit": 6, "period": 60 } }]
+}

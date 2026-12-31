@@ -301,14 +301,16 @@ function brand(){document.documentElement.style.setProperty('--c',colors.some(c=
  const ci={'واتساب':'wa','إنستغرام':'ig','منصة X':'xx','يوتيوب':'yt'};
  $('foot').innerHTML=`<div class="so">${links().filter(l=>l[2]).reverse().map(l=>`<a href="${l[2]}" target="_blank" rel="noopener" aria-label="${l[0]}">${ico(ci[l[0]])}</a>`).join('')}</div><div class="fc"><p class="nm">فريق شباب العاقل الرياضي</p><p>تأسس عام 1982 م</p></div><svg class="fm" viewBox="0 0 180 66" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 62L40 24L54 36L90 5L126 38L138 28L176 62M30 54L54 46L66 52L92 42L116 52L148 50"/></svg>`}
 /* النشر: تعديل واحد يُحفظ في GitHub، ثم يحدّث GitHub Pages الموقع للجميع */
+/* رابط خدمة الدخول بكلمة المرور (worker). فارغ = الدخول برمز GitHub فقط */
+const LOGIN='';
 const REPO='alwe1002/alaqel-team',KEY='alaqel-token',site=()=>location.href.split('#')[0];
 const key=v=>{try{return v===undefined?localStorage.getItem(KEY):v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{return null}};
 const cut=t=>{const a=t.indexOf('id="data">')+10;return[t.slice(0,a),t.slice(a,t.indexOf('<\/script>',a)),t.slice(t.indexOf('<\/script>',a))]};
 const b64=f=>new Promise((ok,no)=>{const q=new FileReader;q.onload=()=>ok(q.result.split(',')[1]);q.onerror=no;q.readAsDataURL(f)});
 function github(token){
  let base='';const clips={};
- const api=async(path,o={},raw)=>{let q;try{q=await fetch('https://api.github.com/repos/'+REPO+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}})}catch{throw{code:'offline'}}
-  if(!q.ok)throw{code:q.status===401?'bad_token':q.status===403||q.status===404?'not_writer':q.status===409||q.status===422?'conflict':'server'};return raw?q.text():q.json()};
+ const api=async(path,o={},raw)=>{let q;try{q=await fetch((token.startsWith('s.')?LOGIN+'/gh':'https://api.github.com/repos/'+REPO)+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}})}catch{throw{code:'offline'}}
+  if(!q.ok)throw{code:q.status===401?'bad_token':q.status===424?'expired':q.status===403||q.status===404?'not_writer':q.status===409||q.status===422?'conflict':'server'};return raw?q.text():q.json()};
  const post=(p,b,m='POST')=>api(p,{method:m,body:JSON.stringify(b)}),blob=c=>post('/git/blobs',{content:c,encoding:'base64'}).then(x=>x.sha);
  const head=async()=>{const c=(await api('/git/ref/heads/main')).object.sha;return{c,t:(await api('/git/commits/'+c)).tree.sha,h:await api('/contents/index.html?ref='+c,{},1)}};
  return{
@@ -326,14 +328,16 @@ function github(token){
    tree.push({path:'index.html',mode:'100644',type:'blob',content:a+txt+z});
    const t=await post('/git/trees',{base_tree:h.t,tree}),c=await post('/git/commits',{message:'تحديث محتوى الموقع'+(push?'\n\nNotify: '+push:''),tree:t.sha,parents:[h.c]});
    await post('/git/refs/heads/main',{sha:c.sha,force:false},'PATCH');base=txt}}}
-const why=c=>({bad_token:'الرمز غير صحيح أو انتهت صلاحيته.',not_writer:'الرمز لا يملك صلاحية التعديل على هذا الموقع.',offline:'تعذّر الاتصال. تحقق من الإنترنت.',conflict:'نُشر تعديل آخر قبل قليل. حدّث الصفحة ثم أعد المحاولة.'})[c]||'تعذّر الاتصال بـ GitHub. أعد المحاولة بعد قليل.';
+const why=c=>({bad_token:'الرمز غير صحيح أو انتهت صلاحيته.',login:'اسم المستخدم أو كلمة المرور غير صحيحة.',slow:'محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة.',short:'كلمة المرور قصيرة. اجعلها 10 أحرف أو أكثر في إعدادات الخدمة.',expired:'رمز GitHub في خدمة الدخول منتهٍ أو بلا صلاحية تعديل.',not_writer:'الرمز لا يملك صلاحية التعديل على هذا الموقع.',offline:'تعذّر الاتصال. تحقق من الإنترنت.',conflict:'نُشر تعديل آخر قبل قليل. حدّث الصفحة ثم أعد المحاولة.'})[c]||'تعذّر الاتصال بـ GitHub. أعد المحاولة بعد قليل.';
 const note=t=>{const n=$('note');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,7000)};
 const fill=d=>{for(const k of['posts','events','ads','matches','cups','condol','players','staff','history','albums','videos'])d[k]??=[];d.url=site();return d};
+const signIn=async(user,pass)=>{let q;try{q=await fetch(LOGIN+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user,pass})})}catch{throw{code:'offline'}}
+ if(!q.ok)throw{code:{401:'login',429:'slow',422:'short',424:'expired'}[q.status]||'server'};return(await q.json()).token};
 async function enter(token){const g=github(token);S=fill(await g.load());pub=ast=g;$('fab').hidden=false;bar()}
 function admin(m){
- m.innerHTML=wrap('إدارة الموقع',pub?`<p>أنت داخل بصفة مشرف على هذا الجهاز.</p><div class="row" style="margin-top:14px"><button class="btn" id="go">نشر وتحرير</button><button class="btn alt" id="out">خروج</button></div>`:`<form id="af" style="max-width:560px"><label for="tk">رمز الوصول<input id="tk" type="password" autocomplete="off" spellcheck="false" dir="ltr" required></label><p class="soft">يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى GitHub. لا تدخله في جهاز غيرك.</p><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`);
+ m.innerHTML=wrap('إدارة الموقع',pub?`<p>أنت داخل بصفة مشرف على هذا الجهاز.</p><div class="row" style="margin-top:14px"><button class="btn" id="go">نشر وتحرير</button><button class="btn alt" id="out">خروج</button></div>`:LOGIN?`<form id="af" style="max-width:560px"><label for="us">اسم المستخدم<input id="us" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="tk">كلمة المرور<input id="tk" type="password" autocomplete="current-password" required></label><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`:`<form id="af" style="max-width:560px"><label for="tk">رمز الوصول<input id="tk" type="password" autocomplete="off" spellcheck="false" dir="ltr" required></label><p class="soft">يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى GitHub. لا تدخله في جهاز غيرك.</p><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`);
  if(pub){$('go').onclick=openPanel;$('out').onclick=()=>{key('');location.hash='home';location.reload()};return}
- $('af').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim();$('am').textContent='جارٍ التحقق…';try{await enter(t);key(t);brand();location.hash='home';note('تم الدخول. زر النشر أسفل الصفحة.')}catch(x){$('am').textContent=why(x?.code)}}}
+ $('af').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim();$('am').textContent='جارٍ التحقق…';try{const k=$('us')?await signIn($('us').value,$('tk').value):t;await enter(k);key(k);brand();location.hash='home';note('تم الدخول. زر النشر أسفل الصفحة.')}catch(x){$('am').textContent=why(x?.code)}}}
 const T={posts:'خبر',events:'موعد',ads:'إعلان',matches:'مباراة',cups:'بطولة',condol:'عزاء',albums:'ألبوم',videos:'فيديو',players:'لاعب',staff:'إداري',history:'محطة',site:'الهوية'},K=Object.keys(T).filter(k=>k!=='site'),lim={posts:10,albums:12},noImg=['matches','cups','condol','staff','videos'],canTell=['posts','events','condol','ads'];
 const sel=(id,l,o)=>`<label for="f-${id}">${l}<select id="f-${id}" name="${id}">${Object.entries(o).map(([k,n])=>`<option value="${k}"${k===(draft.v[id]||'')?' selected':''}>${n}</option>`).join('')}</select></label>`;
 const blank=t=>({t,id:'',v:t==='site'?{about:S.about,wa:S.wa,ig:S.ig,x:S.x,yt:S.yt,email:S.email,place:S.place,color:S.color}:t==='posts'?{date:today(),cat:'news',sub:'league'}:t==='matches'?{home:'شباب العاقل',date:today()}:t==='condol'||t==='albums'||t==='videos'?{date:today()}:t==='players'?{pos:'gk'}:{},imgs:t==='site'&&S.logo?[S.logo]:[]});
@@ -388,7 +392,7 @@ function panel(){
 const openPanel=()=>{draft??=blank('posts');panel();if(!$('dlg').open)$('dlg').showModal()};
 $('fab').onclick=openPanel;
 brand();view();
-if(key())enter(key()).then(()=>{brand();view()}).catch(e=>e?.code==='bad_token'&&note('انتهت صلاحية رمز الدخول. ادخل من جديد من صفحة الإدارة.'));
+if(key())enter(key()).then(()=>{brand();view()}).catch(e=>e?.code==='bad_token'&&note('انتهت مدة الدخول. ادخل من جديد من صفحة الإدارة.'));
 }
 </script>
 </body></html>
