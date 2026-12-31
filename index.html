@@ -135,7 +135,7 @@ footer{background:var(--deep);border:0;display:grid;grid-template-columns:minmax
 .appc{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px}.bl{width:64px;height:64px;border-radius:18px;background:#e4f3ea;color:var(--c);display:grid;place-items:center}.bl .i{width:36px;height:36px}#al{flex:1 1 100%!important;display:grid;gap:12px;justify-items:start}
 .appc img{border-radius:18px;border:1px solid var(--line)}.appc div{flex:1 1 180px}.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.steps li{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.steps .i{width:30px;height:30px;color:var(--c)}
 #note{position:fixed;z-index:30;inset:auto 14px 20px;max-width:460px;margin:auto;background:#14201a;color:#fff;border-radius:12px;padding:14px 18px;font-weight:700;text-align:center}
-</style></head><body>
+.tell{display:flex!important;align-items:center;gap:10px;min-height:44px}.tell input{width:22px!important;height:22px;margin:0;flex:none;accent-color:var(--c)}</style></head><body>
 <div id="app">
 <button id="cover" aria-label="شعار فريق شباب العاقل الرياضي، اضغط لفتح الموقع"><img id="cv" alt="" width="630" height="642"></button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="geo" width="64" height="64" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="1" d="M32 6L58 32L32 58L6 32ZM13.6 13.6H50.4V50.4H13.6ZM0 0L13.6 13.6M64 0L50.4 13.6M0 64L13.6 50.4M64 64L50.4 50.4M32 0V6M32 58V64M0 32H6M58 32H64"></path></pattern></svg>
@@ -314,7 +314,7 @@ function github(token){
  return{
   async load(){const h=await head();base=cut(h.h)[1];return JSON.parse(base)},
   async upload(f){const id=crypto.randomUUID().replace(/-/g,'');clips[id]=await blob(await b64(f));return{id}},
-  async publish(next){
+  async publish(next,push){
    const h=await head(),[a,now,z]=cut(h.h);if(now!==base)throw{code:'conflict'};
    const d=structuredClone(next),tree=[];d.url='';
    for(const k in d)if(Array.isArray(d[k]))for(const x of d[k])if(x.imgs)for(let i=0;i<x.imgs.length;i++){const m=x.imgs[i].match(/^data:image\/(\w+);base64,(.+)$/);if(!m)continue;
@@ -324,7 +324,7 @@ function github(token){
    for(const id in clips)if(txt.includes(id))tree.push({path:`media/${id}.mp4`,mode:'100644',type:'blob',sha:clips[id]});
    for(const f of(await api(`/git/trees/${h.t}?recursive=1`)).tree)if(/^(images|media)\/./.test(f.path)&&!txt.includes(f.path.replace(/^media\/|\.mp4$/g,''))&&!tree.some(t=>t.path===f.path))tree.push({path:f.path,mode:'100644',type:'blob',sha:null});
    tree.push({path:'index.html',mode:'100644',type:'blob',content:a+txt+z});
-   const t=await post('/git/trees',{base_tree:h.t,tree}),c=await post('/git/commits',{message:'تحديث محتوى الموقع',tree:t.sha,parents:[h.c]});
+   const t=await post('/git/trees',{base_tree:h.t,tree}),c=await post('/git/commits',{message:'تحديث محتوى الموقع'+(push?'\n\nNotify: '+push:''),tree:t.sha,parents:[h.c]});
    await post('/git/refs/heads/main',{sha:c.sha,force:false},'PATCH');base=txt}}}
 const why=c=>({bad_token:'الرمز غير صحيح أو انتهت صلاحيته.',not_writer:'الرمز لا يملك صلاحية التعديل على هذا الموقع.',offline:'تعذّر الاتصال. تحقق من الإنترنت.',conflict:'نُشر تعديل آخر قبل قليل. حدّث الصفحة ثم أعد المحاولة.'})[c]||'تعذّر الاتصال بـ GitHub. أعد المحاولة بعد قليل.';
 const note=t=>{const n=$('note');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,7000)};
@@ -334,14 +334,14 @@ function admin(m){
  m.innerHTML=wrap('إدارة الموقع',pub?`<p>أنت داخل بصفة مشرف على هذا الجهاز.</p><div class="row" style="margin-top:14px"><button class="btn" id="go">نشر وتحرير</button><button class="btn alt" id="out">خروج</button></div>`:`<form id="af" style="max-width:560px"><label for="tk">رمز الوصول<input id="tk" type="password" autocomplete="off" spellcheck="false" dir="ltr" required></label><p class="soft">يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى GitHub. لا تدخله في جهاز غيرك.</p><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`);
  if(pub){$('go').onclick=openPanel;$('out').onclick=()=>{key('');location.hash='home';location.reload()};return}
  $('af').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim();$('am').textContent='جارٍ التحقق…';try{await enter(t);key(t);brand();location.hash='home';note('تم الدخول. زر النشر أسفل الصفحة.')}catch(x){$('am').textContent=why(x?.code)}}}
-const T={posts:'خبر',events:'موعد',ads:'إعلان',matches:'مباراة',cups:'بطولة',condol:'عزاء',albums:'ألبوم',videos:'فيديو',players:'لاعب',staff:'إداري',history:'محطة',site:'الهوية'},K=Object.keys(T).filter(k=>k!=='site'),lim={posts:10,albums:12},noImg=['matches','cups','condol','staff','videos'];
+const T={posts:'خبر',events:'موعد',ads:'إعلان',matches:'مباراة',cups:'بطولة',condol:'عزاء',albums:'ألبوم',videos:'فيديو',players:'لاعب',staff:'إداري',history:'محطة',site:'الهوية'},K=Object.keys(T).filter(k=>k!=='site'),lim={posts:10,albums:12},noImg=['matches','cups','condol','staff','videos'],canTell=['posts','events','condol','ads'];
 const sel=(id,l,o)=>`<label for="f-${id}">${l}<select id="f-${id}" name="${id}">${Object.entries(o).map(([k,n])=>`<option value="${k}"${k===(draft.v[id]||'')?' selected':''}>${n}</option>`).join('')}</select></label>`;
 const blank=t=>({t,id:'',v:t==='site'?{about:S.about,wa:S.wa,ig:S.ig,x:S.x,yt:S.yt,email:S.email,place:S.place,color:S.color}:t==='posts'?{date:today(),cat:'news',sub:'league'}:t==='matches'?{home:'شباب العاقل',date:today()}:t==='condol'||t==='albums'||t==='videos'?{date:today()}:t==='players'?{pos:'gk'}:{},imgs:t==='site'&&S.logo?[S.logo]:[]});
 const say=t=>{const m=$('msg');if(m)m.textContent=t};
-async function save(next){
+async function save(next,push){
  if(busy)return;
  busy=true;say('جارٍ النشر…');const keep=draft;draft=null;
- try{await pub.publish(next);S=next;S.url=site();brand();view();$('dlg').close();note('تم النشر. يظهر للزوار خلال دقائق.')}
+ try{await pub.publish(next,push);S=next;S.url=site();brand();view();$('dlg').close();note(push?'تم النشر. يظهر الخبر ثم يُرسل التنبيه خلال دقائق.':'تم النشر. يظهر للزوار خلال دقائق.')}
  catch(e){draft=keep;say(why(e?.code))}
  busy=false}
 const shrink=(f,max,type)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(type,.72))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
@@ -364,14 +364,14 @@ function panel(){
  t==='condol'?F('title','اسم الفقيد أو الفقيدة','required')+`<div class="two">${F('date','تاريخ الوفاة','type="date" required')}${F('until','آخر أيام العزاء','type="date"')}</div>`+F('burial','موعد ومكان الصلاة والدفن')+F('men','مكان عزاء الرجال')+F('women','مكان عزاء النساء')+B('body','نص إضافي'):
  t==='ads'?F('title','عنوان الإعلان','required maxlength="120"')+B('body','نص الإعلان')+F('until','يظهر حتى تاريخ','type="date"')+file:
  file+`<div>لون الفريق<div class="sw">${colors.map(([c,n])=>`<button type="button" data-color="${c}" aria-label="${n}" aria-pressed="${c===draft.v.color}" style="background:${c}"></button>`).join('')}</div></div>`+B('about','نبذة عن الفريق')+F('wa','واتساب مع رمز الدولة','inputmode="tel"')+F('ig','حساب إنستغرام')+F('x','حساب X')+F('yt','حساب يوتيوب')+F('email','البريد')+F('place','مقر الفريق')}
- <div class="row"><button class="btn">${draft.id?'حفظ التعديل':site?'حفظ الهوية':'نشر'}</button>${draft.id?'<button class="btn alt" type="button" id="new">إلغاء التعديل</button>':''}<span id="msg" role="status"></span></div></form>
+ ${canTell.includes(t)?`<label class="tell" for="f-push"><input id="f-push" type="checkbox"${draft.push??!draft.id?' checked':''}>أرسل تنبيهًا للمشتركين</label>`:''}<div class="row"><button class="btn">${draft.id?'حفظ التعديل':site?'حفظ الهوية':'نشر'}</button>${draft.id?'<button class="btn alt" type="button" id="new">إلغاء التعديل</button>':''}<span id="msg" role="status"></span></div></form>
  <div>${list.map(x=>`<div class="item"><b>${esc(x.title||(x.home?x.home+' × '+x.away:[x.role,x.name].filter(Boolean).join('، ')))}</b><button class="btn alt" data-ed="${esc(x.id)}">تعديل</button><button class="btn alt" data-del="${esc(x.id)}">حذف</button></div>`).join('')}</div>${has?'<button class="btn alt" id="clr">حذف كل المحتوى التجريبي</button>':''}</div>`;
  const read=()=>{for(const e of $('fm').elements)if(e.name)draft.v[e.name]=e.value};
- $('fm').oninput=e=>{if(!e.target.name)return;read();if(t==='posts'&&e.target.name==='cat'){panel();$('f-cat').focus()}};
- $('fm').onsubmit=e=>{e.preventDefault();if(busy)return;read();if(t==='videos'&&!draft.v.url&&!draft.v.vid)return say('أضف رابطًا أو ملف فيديو.');const n=structuredClone(S);
+ $('fm').oninput=e=>{if(e.target.id==='f-push')draft.push=e.target.checked;if(!e.target.name)return;read();if(t==='posts'&&e.target.name==='cat'){panel();$('f-cat').focus()}};
+ $('fm').onsubmit=e=>{e.preventDefault();if(busy)return;read();if(t==='videos'&&!draft.v.url&&!draft.v.vid)return say('أضف رابطًا أو ملف فيديو.');const n=structuredClone(S);let push='';
   if(site){Object.assign(n,draft.v);n.logo=draft.imgs[0]||''}
-  else{const o={...draft.v,id:draft.id||Date.now().toString(36)};if(!noImg.includes(t))o.imgs=draft.imgs;delete o.sample;const i=n[t].findIndex(x=>x.id===o.id);i<0?n[t].push(o):n[t][i]=o}
-  save(n)};
+  else{const o={...draft.v,id:draft.id||Date.now().toString(36)};if(!noImg.includes(t))o.imgs=draft.imgs;delete o.sample;const i=n[t].findIndex(x=>x.id===o.id);i<0?n[t].push(o):n[t][i]=o;if($('f-push')?.checked)push=t+'/'+o.id}
+  save(n,push)};
  if($('f-file'))$('f-file').onchange=async e=>{const d=draft;say('جارٍ تجهيز الصور…');let bad=0;for(const f of e.target.files)try{const s=await shrink(f,site?500:1000,site?'image/png':'image/jpeg');if(site)d.imgs=[s];else if(!lim[t])d.imgs=[s];else if(d.imgs.length<lim[t])d.imgs.push(s)}catch{bad=1}if(draft===d){read();panel();if(bad)say('تعذّرت قراءة إحدى الصور. جرّب JPG أو PNG.')}};
  if($('f-vid'))$('f-vid').onchange=async e=>{const f=e.target.files[0],d=draft;if(!f||busy)return;if(f.size>25*1048576)return say('الملف أكبر من 25 ميغابايت. ارفعه في إنستغرام أو يوتيوب وأضف الرابط.');busy=true;say('جارٍ رفع الفيديو…');let ok=0;try{const a=await ast.upload(f);d.v.vid=a.id;ok=1}catch{}busy=false;if(draft===d){read();panel()}say(ok?'تم رفع الفيديو. اضغط نشر.':'تعذّر رفع الفيديو. استخدم ملف MP4.')};
  $('dlg').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const D=b.dataset;
