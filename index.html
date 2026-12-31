@@ -135,7 +135,7 @@ footer{background:var(--deep);border:0;display:grid;grid-template-columns:minmax
 .appc{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px}.bl{width:64px;height:64px;border-radius:18px;background:#e4f3ea;color:var(--c);display:grid;place-items:center}.bl .i{width:36px;height:36px}#al{flex:1 1 100%!important;display:grid;gap:12px;justify-items:start}
 .appc img{border-radius:18px;border:1px solid var(--line)}.appc div{flex:1 1 180px}.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.steps li{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.steps .i{width:30px;height:30px;color:var(--c)}
 #note{position:fixed;z-index:30;inset:auto 14px 20px;max-width:460px;margin:auto;background:#14201a;color:#fff;border-radius:12px;padding:14px 18px;font-weight:700;text-align:center}
-.tell{display:flex!important;align-items:center;gap:10px;min-height:44px}.tell input{width:22px!important;height:22px;margin:0;flex:none;accent-color:var(--c)}.pw{position:relative;display:block}.pw input{padding-inline-start:84px!important;text-align:left}.pw button{position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--c);font:inherit;font-weight:700;cursor:pointer}</style></head><body>
+.tell{display:flex!important;align-items:center;gap:10px;min-height:44px}.tell input{width:22px!important;height:22px;margin:0;flex:none;accent-color:var(--c)}.pw{position:relative;display:block}.pw input{padding-inline-start:84px!important;text-align:left}.pw button{position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--c);font:inherit;font-weight:700;cursor:pointer}.big4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big4 button{min-height:96px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:19px;display:grid;place-items:center;align-content:center;gap:6px;box-shadow:var(--sh)}.big4 .i{width:34px;height:34px;color:var(--c)}.pan summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--c);cursor:pointer}.pan summary::before{content:"+";margin-inline-end:8px;font-size:22px}.pan details[open] summary::before{content:"−"}.sv{background:#fff7e0;border:1px solid #ecd9a0;border-radius:12px;padding:10px 12px;color:#3d3210}.sv>span:first-child{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.item b{overflow-wrap:anywhere;min-width:0}.item small{color:var(--c);font-weight:700}.pan .sub{margin:0 0 6px}#msg:empty,#kept:empty{display:none}#pv{display:grid;gap:14px}#pv[hidden]{display:none}.pvb{display:grid;gap:14px;min-width:0}.pvb .news{grid-template-columns:minmax(0,240px)!important}.pvb .news .post:only-child{display:flex}.pvb .news .post:only-child h3{font-size:17px}.pa{padding:16px;display:grid;gap:12px}.pa h2{font-size:22px}.pa img{width:100%;border-radius:10px}.ntf{display:flex;gap:12px;align-items:center;background:#e9ebee;color:#1c1f22;border-radius:20px;padding:12px 16px}.ntf img{border-radius:12px;flex:none}.ntf p{font-size:15px;overflow-wrap:anywhere}.dn{justify-items:center;text-align:center;padding-block:32px}.dn>.i{width:56px;height:56px;color:var(--c)}</style></head><body>
 <div id="app">
 <button id="cover" aria-label="شعار فريق شباب العاقل الرياضي، اضغط لفتح الموقع"><img id="cv" alt="" width="630" height="642"></button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="geo" width="64" height="64" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="1" d="M32 6L58 32L32 58L6 32ZM13.6 13.6H50.4V50.4H13.6ZM0 0L13.6 13.6M64 0L50.4 13.6M0 64L13.6 50.4M64 64L50.4 50.4M32 0V6M32 58V64M0 32H6M58 32H64"></path></pattern></svg>
@@ -206,7 +206,8 @@ const squad=()=>Object.entries(poss).map(([k,n])=>{const l=S.players.filter(p=>p
 const albums=()=>[...S.albums.map(a=>({...a,id:'a-'+a.id})),...S.posts.map(p=>({...p,id:'p-'+p.id}))].map(a=>({...a,imgs:(a.imgs||[]).filter(okImg)})).filter(a=>a.imgs.length).sort((a,b)=>b.date.localeCompare(a.date));
 const cup=c=>`<div class="cup"><span class="big">${esc(c.year)}</span><div><h3>${esc(c.title)}</h3><p>البطل: <b>${esc(c.win)}</b>${c.second?`، الوصيف: ${esc(c.second)}`:''}</p>${c.note?`<p class="soft">${esc(c.note)}</p>`:''}</div></div>`;
 const condol=()=>[...S.condol].sort((a,b)=>b.date.localeCompare(a.date));
-const con=c=>`<div class="con"><p>إنا لله وإنا إليه راجعون</p><h2>${esc(c.title)}</h2><p class="soft">${full(c.date)}</p>${[['الصلاة والدفن',c.burial],['عزاء الرجال',c.men],['عزاء النساء',c.women],['آخر أيام العزاء',c.until&&full(c.until)]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('')}${c.body?`<p style="white-space:pre-line">${esc(c.body)}</p>`:''}<div>${wa('إنا لله وإنا إليه راجعون',['انتقل إلى رحمة الله: '+c.title,c.burial&&'الصلاة والدفن: '+c.burial,c.men&&'عزاء الرجال: '+c.men,c.women&&'عزاء النساء: '+c.women,c.until&&'حتى '+full(c.until)],'condolences')}</div></div>`;
+const conWa=c=>wa('إنا لله وإنا إليه راجعون',['انتقل إلى رحمة الله: '+c.title,c.burial&&'الصلاة والدفن: '+c.burial,c.men&&'عزاء الرجال: '+c.men,c.women&&'عزاء النساء: '+c.women,c.until&&'حتى '+full(c.until)],'condolences');
+const con=c=>`<div class="con"><p>إنا لله وإنا إليه راجعون</p><h2>${esc(c.title)}</h2><p class="soft">${full(c.date)}</p>${[['الصلاة والدفن',c.burial],['عزاء الرجال',c.men],['عزاء النساء',c.women],['آخر أيام العزاء',c.until&&full(c.until)]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('')}${c.body?`<p style="white-space:pre-line">${esc(c.body)}</p>`:''}<div>${conWa(c)}</div></div>`;
 /* التطبيق: تثبيت الموقع على شاشة الهاتف */
 let ask=null;const inApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const hid=v=>{try{return v?localStorage.setItem('alaqel-app','1'):localStorage.getItem('alaqel-app')}catch{return null}};
@@ -316,7 +317,8 @@ function github(token){
  return{
   async load(){const h=await head();base=cut(h.h)[1];return JSON.parse(base)},
   async upload(f){const id=crypto.randomUUID().replace(/-/g,'');clips[id]=await blob(await b64(f));return{id}},
-  async publish(next,push){
+  has:id=>id in clips,
+  async publish(next,push,back=[]){
    const h=await head(),[a,now,z]=cut(h.h);if(now!==base)throw{code:'conflict'};
    const d=structuredClone(next),tree=[];d.url='';
    for(const k in d)if(Array.isArray(d[k]))for(const x of d[k])if(x.imgs)for(let i=0;i<x.imgs.length;i++){const m=x.imgs[i].match(/^data:image\/(\w+);base64,(.+)$/);if(!m)continue;
@@ -324,10 +326,12 @@ function github(token){
     if(!tree.some(t=>t.path===p))tree.push({path:p,mode:'100644',type:'blob',sha:await blob(m[2])});x.imgs[i]=p}
    const txt=JSON.stringify(d).replace(/</g,'\\u003c');
    for(const id in clips)if(txt.includes(id))tree.push({path:`media/${id}.mp4`,mode:'100644',type:'blob',sha:clips[id]});
-   for(const f of(await api(`/git/trees/${h.t}?recursive=1`)).tree)if(/^(images|media)\/./.test(f.path)&&!txt.includes(f.path.replace(/^media\/|\.mp4$/g,''))&&!tree.some(t=>t.path===f.path))tree.push({path:f.path,mode:'100644',type:'blob',sha:null});
+   const now_=(await api(`/git/trees/${h.t}?recursive=1`)).tree,used=p=>txt.includes(p.replace(/^media\/|\.mp4$/g,'')),gone=[];
+   for(const f of now_)if(/^(images|media)\/./.test(f.path)&&!used(f.path)&&!tree.some(t=>t.path===f.path)){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});gone.push({path:f.path,sha:f.sha})}
+   for(const f of back)if(used(f.path)&&!now_.some(x=>x.path===f.path)&&!tree.some(t=>t.path===f.path))tree.push({path:f.path,mode:'100644',type:'blob',sha:f.sha});
    tree.push({path:'index.html',mode:'100644',type:'blob',content:a+txt+z});
    const t=await post('/git/trees',{base_tree:h.t,tree}),c=await post('/git/commits',{message:'تحديث محتوى الموقع'+(push?'\n\nNotify: '+push:''),tree:t.sha,parents:[h.c]});
-   await post('/git/refs/heads/main',{sha:c.sha,force:false},'PATCH');base=txt}}}
+   await post('/git/refs/heads/main',{sha:c.sha,force:false},'PATCH');base=txt;return{gone,was:JSON.parse(now)}}}}
 const why=c=>({bad_token:'الرمز غير صحيح أو انتهت صلاحيته.',login:'اسم المستخدم أو كلمة المرور غير صحيحة.',slow:'محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة.',short:'كلمة المرور قصيرة. اجعلها 10 أحرف أو أكثر في إعدادات الخدمة.',expired:'رمز GitHub في خدمة الدخول منتهٍ أو بلا صلاحية تعديل.',not_writer:'الرمز لا يملك صلاحية التعديل على هذا الموقع.',offline:'تعذّر الاتصال. تحقق من الإنترنت.',conflict:'نُشر تعديل آخر قبل قليل. حدّث الصفحة ثم أعد المحاولة.'})[c]||'تعذّر الاتصال بـ GitHub. أعد المحاولة بعد قليل.';
 const note=t=>{const n=$('note');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,7000)};
 const fill=d=>{for(const k of['posts','events','ads','matches','cups','condol','players','staff','history','albums','videos'])d[k]??=[];d.url=site();return d};
@@ -336,19 +340,40 @@ const signIn=async(user,pass)=>{let q;try{q=await fetch(LOGIN+'/login',{method:'
 async function enter(token){const g=github(token);S=fill(await g.load());pub=ast=g;$('fab').hidden=false;bar()}
 function admin(m){
  m.innerHTML=wrap('إدارة الموقع',pub?`<p>أنت داخل بصفة مشرف على هذا الجهاز.</p><div class="row" style="margin-top:14px"><button class="btn" id="go">نشر وتحرير</button><button class="btn alt" id="out">خروج</button></div>`:LOGIN?`<form id="af" style="max-width:560px"><label for="us">اسم المستخدم<input id="us" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="tk">كلمة المرور<span class="pw"><input id="tk" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="eye" aria-controls="tk" aria-pressed="false">إظهار</button></span></label><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`:`<form id="af" style="max-width:560px"><label for="tk">رمز الوصول<input id="tk" type="password" autocomplete="off" spellcheck="false" dir="ltr" required></label><p class="soft">يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى GitHub. لا تدخله في جهاز غيرك.</p><div class="row"><button class="btn">دخول</button><span id="am" role="status"></span></div></form>`);
- if(pub){$('go').onclick=openPanel;$('out').onclick=()=>{key('');location.hash='home';location.reload()};return}
+ if(pub){$('go').onclick=openPanel;$('out').onclick=()=>{key('');box(DK,{});box(TK,[]);location.hash='home';location.reload()};return}
  if($('eye'))$('eye').onclick=e=>{e.preventDefault();const i=$('tk'),on=i.type==='password';i.type=on?'text':'password';$('eye').textContent=on?'إخفاء':'إظهار';$('eye').setAttribute('aria-pressed',on);i.focus()};
  $('af').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim();$('am').textContent='جارٍ التحقق…';try{const k=$('us')?await signIn($('us').value,$('tk').value):t;await enter(k);key(k);brand();location.hash='home';note('تم الدخول. زر النشر أسفل الصفحة.')}catch(x){$('am').textContent=why(x?.code)}}}
 const T={posts:'خبر',events:'موعد',ads:'إعلان',matches:'مباراة',cups:'بطولة',condol:'عزاء',albums:'ألبوم',videos:'فيديو',players:'لاعب',staff:'إداري',history:'محطة',site:'الهوية'},K=Object.keys(T).filter(k=>k!=='site'),lim={posts:10,albums:12},noImg=['matches','cups','condol','staff','videos'],canTell=['posts','events','condol','ads'];
 const sel=(id,l,o)=>`<label for="f-${id}">${l}<select id="f-${id}" name="${id}">${Object.entries(o).map(([k,n])=>`<option value="${k}"${k===(draft.v[id]||'')?' selected':''}>${n}</option>`).join('')}</select></label>`;
 const blank=t=>({t,id:'',v:t==='site'?{about:S.about,wa:S.wa,ig:S.ig,x:S.x,yt:S.yt,email:S.email,place:S.place,color:S.color}:t==='posts'?{date:today(),cat:'news',sub:'league'}:t==='matches'?{home:'شباب العاقل',date:today()}:t==='condol'||t==='albums'||t==='videos'?{date:today()}:t==='players'?{pos:'gk'}:{},imgs:t==='site'&&S.logo?[S.logo]:[]});
 const say=t=>{const m=$('msg');if(m)m.textContent=t};
-async function save(next,push){
+/* المسودات والمحذوفات تُحفظ على هذا الجهاز فقط */
+const DK='alaqel-drafts',TK='alaqel-trash';
+const box=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));return true}catch{return v===undefined?null:false}};
+const drafts=()=>box(DK)||{},trash=()=>(box(TK)||[]).filter(x=>Date.now()-x.at<30*864e5),dk=d=>d.t+':'+(d.id||'new');
+const lab=x=>x.title||(x.home?x.home+' × '+x.away:[x.role,x.name,x.comp].filter(Boolean).join('، '))||'بلا عنوان';
+const drop=k=>{const a=drafts();delete a[k];box(DK,a)};
+function hold(){
+ clearTimeout(hold.t);const d=draft;if(!d||!d.dirty||busy||d.t==='site')return;
+ const a=drafts(),k=dk(d);if(!d.imgs.length&&!['title','body','name','comp','away','role','url','vid'].some(f=>String(d.v[f]||'').trim())){drop(k);return}
+ a[k]={t:d.t,id:d.id,v:d.v,imgs:d.imgs,push:d.push,at:Date.now()};
+ let ok=box(DK,a);if(!ok){a[k].imgs=d.imgs.filter(x=>!x.startsWith('data:'));a[k].lost=1;ok=box(DK,a)}
+ const m=$('kept');if(m)m.textContent=ok?(a[k].lost?'حُفظ النص دون الصور':'حُفظت المسودة'):''}
+const touch=()=>{if(!draft)return;draft.dirty=1;clearTimeout(hold.t);hold.t=setTimeout(hold,500)};
+document.addEventListener('visibilitychange',()=>document.hidden&&hold());
+function resume(k){
+ const a=drafts()[k];if(!a)return;draft={t:a.t,id:S[a.t].some(x=>x.id===a.id)?a.id:'',v:{...a.v},imgs:a.imgs||[],push:a.push,dirty:1,saved:1};let m='';
+ if(draft.v.vid&&!pub.has(draft.v.vid)&&!S[a.t].some(x=>x.vid===draft.v.vid)){draft.v.vid='';m='أعد إرفاق الفيديو.'}
+ if(a.lost)m='أعد إرفاق الصور. '+m;if(a.id&&!draft.id)drop(k);panel();say(m)}
+async function save(next,push,o={}){
  if(busy)return;
- busy=true;say('جارٍ النشر…');const keep=draft;draft=null;
- try{await pub.publish(next,push);S=next;S.url=site();brand();view();$('dlg').close();note(push?'تم النشر. يظهر الخبر ثم يُرسل التنبيه خلال دقائق.':'تم النشر. يظهر للزوار خلال دقائق.')}
- catch(e){draft=keep;say(why(e?.code))}
- busy=false}
+ busy=true;say('جارٍ النشر…');const keep=draft;draft=null;let q;
+ try{q=await pub.publish(next,push,o.back)}catch(e){draft=keep;busy=false;say(why(e?.code));return}
+ busy=false;S=next;S.url=site();brand();view();if(keep)drop(dk(keep));
+ if(o.del){const[t,id]=o.del,item=q.was[t].find(x=>x.id===id);drop(t+':'+id);if(item)box(TK,[{t,item,files:q.gone,at:Date.now()},...trash()].slice(0,10));home('حُذف من الموقع. يمكنك استعادته من «المحذوفات» في الأسفل.')}
+ else if(o.back){box(TK,trash().filter(x=>x.at!==o.at));home('تمت الاستعادة. يظهر للزوار خلال دقائق.')}
+ else if(o.item&&canTell.includes(o.item[0]))done(...o.item,push);
+ else{$('dlg').close();note('تم النشر. يظهر للزوار خلال دقائق.')}}
 const shrink=(f,max,type)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(type,.72))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
 const F=(id,l,o='')=>`<label for="f-${id}">${l}<input id="f-${id}" name="${id}" value="${esc(draft.v[id])}" ${o}></label>`,B=(id,l,o='')=>`<label for="f-${id}">${l}<textarea id="f-${id}" name="${id}" rows="5" ${o}>${esc(draft.v[id])}</textarea></label>`;
 function panel(){
@@ -356,7 +381,7 @@ function panel(){
  const file=`<label for="f-file">${site?'شعار الفريق':lim[t]?`الصور (حتى ${lim[t]})`:'الصورة (اختيارية)'}<input id="f-file" type="file" accept="image/*" ${lim[t]?'multiple':''}></label><div class="thumbs">${draft.imgs.map((s,i)=>`<button type="button" data-rm="${i}">${okImg(s)?`<img src="${s}" alt="">`:pic(s)}<span>إزالة</span></button>`).join('')}</div>`;
  const vfile=ast?`<label for="f-vid">ملف فيديو MP4 (حتى 25 ميغابايت)<input id="f-vid" type="file" accept="video/mp4"></label>${okVid(draft.v.vid)?'<div class="row"><span>الفيديو مرفوع</span><button class="btn alt" type="button" id="novid">إزالة الفيديو</button></div>':''}`:'';
  const has=K.some(k=>S[k].some(x=>x.sample));
- $('dlg').innerHTML=`<div class="pan"><div class="row between"><h2>لوحة النشر</h2><button class="btn alt" id="x">إغلاق</button></div><div class="tabs">${Object.entries(T).map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k===t}">${n}</button>`).join('')}</div><form id="fm">${
+ $('dlg').innerHTML=`<div class="pan"><div class="row between"><button class="btn alt" id="back">رجوع</button><h2>${draft.id||site?'تعديل':'إضافة'} ${T[t]}</h2><button class="btn alt" id="x">إغلاق</button></div>${draft.saved?`<div class="row between sv"><span>مسودة محفوظة</span><button class="btn alt" id="fresh">${draft.id?'إلغاء تعديلاتي':'ابدأ من جديد'}</button></div>`:''}<div id="pv" hidden></div><form id="fm">${
  t==='posts'?F('title','عنوان الخبر','required maxlength="120"')+`<div class="two">${sel('cat','القسم',cats)}${F('date','التاريخ','type="date" required')}</div>`+(draft.v.cat==='sports'?sel('sub','التصنيف الرياضي',subs):'')+B('body','نص الخبر','required')+file+vfile:
  t==='events'?F('title','اسم الفعالية','required maxlength="120"')+`<div class="two">${F('date','التاريخ','type="date" required')}${F('time','الوقت','type="time"')}</div>`+sel('cat','النوع',{'':'فعالية عامة',culture:'اللجنة الثقافية',sports:'اللجنة الرياضية'})+F('place','المكان')+F('note','نص الدعوة')+file:
  t==='matches'?F('comp','البطولة أو المناسبة','required')+`<div class="two">${F('home','الفريق الأول','required')}${F('away','الفريق الثاني','required')}${F('hs','أهداف الأول','type="number" min="0"')}${F('as_','أهداف الثاني','type="number" min="0"')}${F('date','التاريخ','type="date" required')}${F('time','الوقت','type="time"')}</div><p class="soft">اترك الأهداف فارغة لمباراة قادمة.</p>`+(!TABLE?'':F('g1','هدافو الفريق الأول','placeholder="أحمد (2)، سالم"')+F('g2','هدافو الفريق الثاني','placeholder="خالد، سعيد (2)"')):
@@ -369,28 +394,61 @@ function panel(){
  t==='condol'?F('title','اسم الفقيد أو الفقيدة','required')+`<div class="two">${F('date','تاريخ الوفاة','type="date" required')}${F('until','آخر أيام العزاء','type="date"')}</div>`+F('burial','موعد ومكان الصلاة والدفن')+F('men','مكان عزاء الرجال')+F('women','مكان عزاء النساء')+B('body','نص إضافي'):
  t==='ads'?F('title','عنوان الإعلان','required maxlength="120"')+B('body','نص الإعلان')+F('until','يظهر حتى تاريخ','type="date"')+file:
  file+`<div>لون الفريق<div class="sw">${colors.map(([c,n])=>`<button type="button" data-color="${c}" aria-label="${n}" aria-pressed="${c===draft.v.color}" style="background:${c}"></button>`).join('')}</div></div>`+B('about','نبذة عن الفريق')+F('wa','واتساب مع رمز الدولة','inputmode="tel"')+F('ig','حساب إنستغرام')+F('x','حساب X')+F('yt','حساب يوتيوب')+F('email','البريد')+F('place','مقر الفريق')}
- ${canTell.includes(t)?`<label class="tell" for="f-push"><input id="f-push" type="checkbox"${draft.push??!draft.id?' checked':''}>أرسل تنبيهًا للمشتركين</label>`:''}<div class="row"><button class="btn">${draft.id?'حفظ التعديل':site?'حفظ الهوية':'نشر'}</button>${draft.id?'<button class="btn alt" type="button" id="new">إلغاء التعديل</button>':''}<span id="msg" role="status"></span></div></form>
- <div>${list.map(x=>`<div class="item"><b>${esc(x.title||(x.home?x.home+' × '+x.away:[x.role,x.name].filter(Boolean).join('، ')))}</b><button class="btn alt" data-ed="${esc(x.id)}">تعديل</button><button class="btn alt" data-del="${esc(x.id)}">حذف</button></div>`).join('')}</div>${has?'<button class="btn alt" id="clr">حذف كل المحتوى التجريبي</button>':''}</div>`;
+ ${canTell.includes(t)?`<label class="tell" for="f-push"><input id="f-push" type="checkbox"${draft.push??!draft.id?' checked':''}>أرسل تنبيهًا للمشتركين</label>`:''}<div class="row"><button class="btn">${draft.id?'حفظ التعديل':site?'حفظ الهوية':'نشر'}</button>${seen[t]?'<button class="btn alt" type="button" id="see">معاينة</button>':''}<span id="msg" role="status"></span><span id="kept" class="soft" role="status"></span></div></form>
+ <div id="ls">${list.length?'<h3 class="sub">المنشور حاليًا</h3>':''}${list.map(x=>row(t,x)).join('')}</div>${has?'<button class="btn alt" id="clr">حذف كل المحتوى التجريبي</button>':''}</div>`;
  const read=()=>{for(const e of $('fm').elements)if(e.name)draft.v[e.name]=e.value};
- $('fm').oninput=e=>{if(e.target.id==='f-push')draft.push=e.target.checked;if(!e.target.name)return;read();if(t==='posts'&&e.target.name==='cat'){panel();$('f-cat').focus()}};
- $('fm').onsubmit=e=>{e.preventDefault();if(busy)return;read();if(t==='videos'&&!draft.v.url&&!draft.v.vid)return say('أضف رابطًا أو ملف فيديو.');const n=structuredClone(S);let push='';
+ $('fm').oninput=e=>{touch();if(e.target.id==='f-push')draft.push=e.target.checked;if(!e.target.name)return;read();if(t==='posts'&&e.target.name==='cat'){panel();$('f-cat').focus()}};
+ $('fm').onsubmit=e=>{e.preventDefault();if(busy)return;read();if(t==='videos'&&!draft.v.url&&!draft.v.vid)return say('أضف رابطًا أو ملف فيديو.');const n=structuredClone(S);let push='',isNew;
   if(site){Object.assign(n,draft.v);n.logo=draft.imgs[0]||''}
-  else{const o={...draft.v,id:draft.id||Date.now().toString(36)};if(!noImg.includes(t))o.imgs=draft.imgs;delete o.sample;const i=n[t].findIndex(x=>x.id===o.id);i<0?n[t].push(o):n[t][i]=o;if($('f-push')?.checked)push=t+'/'+o.id}
-  save(n,push)};
- if($('f-file'))$('f-file').onchange=async e=>{const d=draft;say('جارٍ تجهيز الصور…');let bad=0;for(const f of e.target.files)try{const s=await shrink(f,site?500:1000,site?'image/png':'image/jpeg');if(site)d.imgs=[s];else if(!lim[t])d.imgs=[s];else if(d.imgs.length<lim[t])d.imgs.push(s)}catch{bad=1}if(draft===d){read();panel();if(bad)say('تعذّرت قراءة إحدى الصور. جرّب JPG أو PNG.')}};
- if($('f-vid'))$('f-vid').onchange=async e=>{const f=e.target.files[0],d=draft;if(!f||busy)return;if(f.size>25*1048576)return say('الملف أكبر من 25 ميغابايت. ارفعه في إنستغرام أو يوتيوب وأضف الرابط.');busy=true;say('جارٍ رفع الفيديو…');let ok=0;try{const a=await ast.upload(f);d.v.vid=a.id;ok=1}catch{}busy=false;if(draft===d){read();panel()}say(ok?'تم رفع الفيديو. اضغط نشر.':'تعذّر رفع الفيديو. استخدم ملف MP4.')};
- $('dlg').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const D=b.dataset;
-  if(b.id==='x'){$('dlg').close();return}
-  if(b.id==='novid'){read();draft.v.vid='';panel()}
-  else if(b.id==='new'){draft=blank(t);panel()}
-  else if(D.tab){draft=blank(D.tab);panel()}
-  else if(D.rm){read();draft.imgs.splice(+D.rm,1);panel()}
-  else if(D.color){read();draft.v.color=D.color;panel()}
-  else if(D.ed){const o=S[t].find(x=>x.id===D.ed);const{imgs,...v}=o;draft={t,id:o.id,v:{...v},imgs:[...(imgs||[])]};panel();$('dlg').scrollTop=0}
-  else if(D.del||b.id==='clr'){if(!D.sure){D.sure=1;b.textContent='تأكيد الحذف؟';return}
-   const n=structuredClone(S);if(D.del)n[t]=n[t].filter(x=>x.id!==D.del);else for(const k of K)n[k]=n[k].filter(x=>!x.sample);$('dlg').scrollTop=0;save(n)}};
+  else{const o={...draft.v,id:draft.id||Date.now().toString(36)};if(!noImg.includes(t))o.imgs=draft.imgs;delete o.sample;const i=n[t].findIndex(x=>x.id===o.id);i<0?n[t].push(o):n[t][i]=o;if($('f-push')?.checked)push=t+'/'+o.id;isNew=i<0&&o}
+  save(n,push,isNew?{item:[t,isNew]}:{})};
+ if($('f-file'))$('f-file').onchange=async e=>{const d=draft;say('جارٍ تجهيز الصور…');let bad=0;for(const f of e.target.files)try{const s=await shrink(f,site?500:1000,site?'image/png':'image/jpeg');if(site)d.imgs=[s];else if(!lim[t])d.imgs=[s];else if(d.imgs.length<lim[t])d.imgs.push(s)}catch{bad=1}if(draft===d){read();panel();touch();if(bad)say('تعذّرت قراءة إحدى الصور. جرّب JPG أو PNG.')}};
+ if($('f-vid'))$('f-vid').onchange=async e=>{const f=e.target.files[0],d=draft;if(!f||busy)return;if(f.size>25*1048576)return say('الملف أكبر من 25 ميغابايت. ارفعه في إنستغرام أو يوتيوب وأضف الرابط.');busy=true;say('جارٍ رفع الفيديو…');let ok=0;try{const a=await ast.upload(f);d.v.vid=a.id;ok=1}catch{}busy=false;if(draft===d){read();panel();touch()}say(ok?'تم رفع الفيديو. اضغط نشر.':'تعذّر رفع الفيديو. استخدم ملف MP4.')};
+ if($('see'))$('see').onclick=()=>{if(busy||!$('fm').reportValidity())return;read();look(true)};
 }
-const openPanel=()=>{draft??=blank('posts');panel();if(!$('dlg').open)$('dlg').showModal()};
+const seen={posts:o=>`<div class="news">${card(o)}</div><article class="box pa"><h2>${esc(o.title)}</h2><p class="meta">${ico('cal')}${full(o.date)}، ${esc(cats[o.cat]||'')}</p>${o.vid?'<p class="soft">الفيديو مرفق ويظهر هنا بعد النشر.</p>':''}${o.imgs.filter(okImg).map(x=>`<img src="${x}" alt="">`).join('')}<p class="body">${esc(o.body)}</p></article>`,
+ events:o=>(o.date>=today()?`<div class="slides">${evs(o)}</div>`:'')+ev(o),condol:con,ads:o=>`<div class="slides">${ad(o)}</div>`,matches:match,cups:cup};
+/* نص التنبيه مطابق لما يرسله .github/notify.py */
+const tell=(t,o)=>{const c=(x,n=140)=>{x=String(x||'').split(/\s+/).join(' ').trim();return x.length>n?x.slice(0,n).replace(/ [^ ]*$/,'')+'…':x};
+ return t==='posts'?[o.title,c(o.body)||'اضغط لقراءة الخبر']:t==='events'?[o.title,['الموعد '+o.date.split('-').reverse().map(Number).join('/'),o.time&&'الساعة '+o.time,o.place].filter(Boolean).join('، ')]:t==='condol'?['إنا لله وإنا إليه راجعون',c('انتقل إلى رحمة الله: '+o.title+(o.burial?'. الصلاة والدفن: '+o.burial:''))]:[o.title,c(o.body)||'إعلان من فريق شباب العاقل']};
+function look(on){
+ const t=draft.t,o={...draft.v,id:'x',imgs:draft.imgs},p=$('pv');$('fm').hidden=$('ls').hidden=on;p.hidden=!on;if(!on){p.innerHTML='';return}
+ const n=$('f-push')?.checked&&tell(t,o);
+ p.innerHTML=`<h3 class="sub">هكذا يظهر للزوار</h3><div inert class="pvb">${seen[t](o)}</div>${n?`<h3 class="sub">وهكذا يصل التنبيه</h3><div class="ntf"><img src="icon-192.png" alt="" width="44" height="44"><div><b>${esc(n[0])}</b><p>${esc(n[1])}</p></div></div>`:canTell.includes(t)?'<p class="soft">لن يُرسل تنبيه لهذا المنشور.</p>':''}<div class="row"><button class="btn" id="go2">${draft.id?'حفظ التعديل':'نشر'}</button><button class="btn alt" id="edit">رجوع للتعديل</button></div>`;tick();$('dlg').scrollTop=0}
+const row=(t,x,k)=>`<div class="item"><b>${k?`<small>${T[t]}</small> `:''}${esc(lab(x))}</b><button class="btn alt" data-ed="${esc(x.id)}" data-t="${t}">تعديل</button><button class="btn alt" data-del="${esc(x.id)}" data-t="${t}">حذف</button></div>`;
+const top_={posts:'news',events:'cal',condol:'heart',ads:'meg'};
+function home(m=''){
+ draft=null;const D=Object.entries(drafts()).filter(([,d])=>S[d.t]),X=trash(),R=posts().slice(0,5),E=coming().slice(0,3);
+ $('dlg').innerHTML=`<div class="pan"><div class="row between"><h2>لوحة النشر</h2><button class="btn alt" id="x">إغلاق</button></div><p id="msg" role="status">${m}</p>
+ ${D.map(([k,d])=>`<div class="row between sv"><span>مسودة ${T[d.t]}: <b>${esc(lab(d.v))}</b></span><span class="row"><button class="btn" data-res="${esc(k)}">إكمال</button><button class="btn alt" data-drop="${esc(k)}">تجاهل</button></span></div>`).join('')}
+ <div class="big4">${Object.entries(top_).map(([k,i])=>`<button data-tab="${k}">${ico(i)}<span>${T[k]}</span></button>`).join('')}</div>
+ <details><summary>المزيد من الأقسام</summary><div class="tabs">${Object.entries(T).filter(([k])=>!top_[k]).map(([k,n])=>`<button data-tab="${k}">${n}</button>`).join('')}</div></details>
+ ${E.length||R.length?`<div><h3 class="sub">آخر المنشورات</h3>${E.map(x=>row('events',x,1)).join('')}${R.map(x=>row('posts',x,1)).join('')}</div>`:''}
+ ${X.length?`<div><h3 class="sub">المحذوفات</h3><p class="soft">محفوظة 30 يومًا على هذا الجهاز.</p>${X.map(x=>`<div class="item"><b><small>${T[x.t]}</small> ${esc(lab(x.item))}</b><button class="btn alt" data-back="${x.at}">استعادة</button></div>`).join('')}</div>`:''}</div>`;$('dlg').scrollTop=0}
+function done(t,o,push){
+ const h=t==='posts'?'post-'+o.id:t==='events'?'events':t==='condol'?'condolences':'home';
+ $('dlg').innerHTML=`<div class="pan dn">${ico(top_[t])}<h2 tabindex="-1">تم النشر</h2><p>${push?'يظهر للزوار خلال دقائق، ثم يصل التنبيه للمشتركين.':'يظهر للزوار خلال دقائق.'}</p><p class="soft">إن شاركت الرابط الآن، فقد يحتاج دقيقتين حتى يفتح الخبر.</p>${t==='events'?evWa(o):t==='condol'?conWa(o):wa(o.title,[o.body],h)}<button class="btn alt" data-copy="${esc(S.url+'#'+h)}">نسخ الرابط</button><div class="row"><button class="btn alt" id="home">نشر آخر</button><button class="btn alt" id="x">إغلاق</button></div></div>`;$('dlg').scrollTop=0;$('dlg').querySelector('h2').focus()}
+const sure=(b,D)=>{if(D.sure)return true;D.sure=1;b.textContent='تأكيد؟';return false};
+$('dlg').onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;const D=b.dataset,t=D.t||draft?.t,read=()=>{if($('fm')&&draft)for(const f of $('fm').elements)if(f.name)draft.v[f.name]=f.value};
+ if(b.id==='x'){$('dlg').close();return}
+ if(b.id==='back'){read();hold();home()}
+ else if(b.id==='home')home();
+ else if(b.id==='edit')look(false);
+ else if(b.id==='go2'){look(false);$('fm').requestSubmit()}
+ else if(b.id==='fresh'){if(!sure(b,D))return;const o=draft.id&&S[t].find(x=>x.id===draft.id);drop(dk(draft));draft=blank(t);if(o){const{imgs,...v}=o;draft={t,id:o.id,v:{...v},imgs:[...(imgs||[])]}}panel()}
+ else if(b.id==='novid'){read();draft.v.vid='';panel();touch()}
+ else if(D.res)resume(D.res);
+ else if(D.drop){if(sure(b,D)){drop(D.drop);home()}}
+ else if(D.tab){if(drafts()[D.tab+':new'])resume(D.tab+':new');else{draft=blank(D.tab);panel()}$('dlg').scrollTop=0}
+ else if(D.rm){read();draft.imgs.splice(+D.rm,1);panel();touch()}
+ else if(D.color){read();draft.v.color=D.color;panel()}
+ else if(D.copy){try{await navigator.clipboard.writeText(D.copy);b.textContent='تم النسخ'}catch{b.textContent='تعذّر النسخ'}}
+ else if(D.ed){if(draft){read();hold()}if(drafts()[t+':'+D.ed]){resume(t+':'+D.ed);$('dlg').scrollTop=0;return}const o=S[t].find(x=>x.id===D.ed);const{imgs,...v}=o;draft={t,id:o.id,v:{...v},imgs:[...(imgs||[])]};panel();$('dlg').scrollTop=0}
+ else if(D.back){const x=trash().find(q=>q.at===+D.back);if(!x)return;const n=structuredClone(S);if(!n[x.t].some(q=>q.id===x.item.id))n[x.t].push(x.item);save(n,'',{back:x.files,at:x.at})}
+ else if(D.del||b.id==='clr'){if(!sure(b,D))return;const n=structuredClone(S);if(draft){read();hold();draft=null}
+  if(D.del){n[t]=n[t].filter(x=>x.id!==D.del);$('dlg').scrollTop=0;save(n,'',{del:[t,D.del]})}else{for(const k of K)n[k]=n[k].filter(x=>!x.sample);save(n)}}};
+$('dlg').addEventListener('close',hold);
+const openPanel=()=>{if(draft?.dirty)panel();else home();if(!$('dlg').open)$('dlg').showModal()};
 $('fab').onclick=openPanel;
 brand();view();
 if(key())enter(key()).then(()=>{brand();view()}).catch(e=>e?.code==='bad_token'&&note('انتهت مدة الدخول. ادخل من جديد من صفحة الإدارة.'));
