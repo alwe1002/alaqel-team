@@ -266,7 +266,7 @@ $('bi').onclick=()=>$('bar').dataset.k==='bell'?location.hash='alerts':install()
 if(flag('alaqel-push'))signal().catch(()=>{});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* الأقسام الفارغة لا تظهر في القائمة، وتعود مع أول محتوى */
-const filled=i=>({news:()=>S.posts.length,sports:()=>S.posts.some(p=>p.cat==='sports')||S.matches.length||S.cups.length||S.events.some(e=>e.cat==='sports'),events:()=>S.events.length,condolences:()=>S.condol.length,gallery:()=>albums().length,history:()=>S.history.length+S.cups.length>1,board:()=>S.staff.length,players:()=>S.players.length,videos:()=>S.videos.length||S.posts.some(p=>okVid(p.vid)),contact:()=>0,about:()=>1,join:()=>digits(S.wa),alerts:()=>1,app:()=>!inApp(),table:()=>1}[i]||(()=>S.posts.some(p=>p.cat===i)))();
+const filled=i=>({news:()=>S.posts.length,sports:()=>S.posts.some(p=>p.cat==='sports')||S.matches.length||S.cups.length||S.events.some(e=>e.cat==='sports'),events:()=>S.events.length,condolences:()=>S.condol.length,gallery:()=>albums().length,history:()=>S.history.length+S.cups.length>1,board:()=>S.staff.length,players:()=>S.players.length,videos:()=>0,contact:()=>0,about:()=>1,join:()=>digits(S.wa),alerts:()=>1,app:()=>!inApp(),table:()=>1}[i]||(()=>S.posts.some(p=>p.cat===i)))();
 function sports(m){
  const p=posts().filter(x=>x.cat==='sports'),M=[...S.matches].sort((a,b)=>b.date.localeCompare(a.date)),done=M.filter(res),next=M.filter(x=>!res(x)&&x.date>=today()).reverse();
  const ph=p.flatMap(x=>(x.imgs||[]).filter(okImg).map(s=>[x,s])),old=S.events.filter(e=>e.date<today()&&e.cat==='sports').sort((a,b)=>b.date.localeCompare(a.date)),no=()=>'';
