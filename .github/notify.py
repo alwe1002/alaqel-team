@@ -74,9 +74,12 @@ def main():
     img = next((s for s in x.get('imgs') or [] if s.startswith('images/')), None)
     if img:
         body['chrome_web_image'] = SITE + img
-    for s in SEGMENTS:
+    off = {'posts': 'off_news', 'ads': 'off_news', 'events': 'off_events', 'condol': 'off_condol'}[kind]
+    # الأول يستثني من أوقف هذا النوع، والبقية احتياط إن رفضت الخدمة الطلب نفسه
+    for s in [None, *SEGMENTS]:
         # المفتاح الثابت يمنع وصول التنبيه مرتين عند إعادة المحاولة
-        b = {**body, 'included_segments': [s], 'idempotency_key': str(uuid.uuid5(uuid.NAMESPACE_URL, os.environ['SHA'] + s))}
+        to = {'included_segments': [s]} if s else {'filters': [{'field': 'tag', 'key': off, 'relation': 'not_exists'}]}
+        b = {**body, **to, 'idempotency_key': str(uuid.uuid5(uuid.NAMESPACE_URL, os.environ['SHA'] + (s or off)))}
         for n in range(3):
             code, out = call(API, b, key)
             if code and code != 429 and code < 500:
@@ -84,11 +87,13 @@ def main():
             time.sleep(WAIT)
         else:
             sys.exit(f'::error::تعذّر الوصول إلى OneSignal ({code})')
-        if code in (401, 403):
+        if code == 401 or (s and code == 403):
             sys.exit('::error::مفتاح OneSignal غير صحيح')
         if code == 200 and json.loads(out).get('id'):
             return print('أُرسل التنبيه')
         print(s, code, out[:300])
+        if not s and code == 200:
+            break  # قُبل الطلب ولا أحد يريد هذا النوع
     sys.exit('::error::لم يُرسل التنبيه. قد لا يوجد مشتركون بعد')
 
 

@@ -21,7 +21,7 @@ async function who(env, token) {
 
 // لا يُسمح إلا بما تحتاجه لوحة النشر
 const GETS = /^\/(git\/ref\/heads\/main|git\/commits\/[0-9a-f]{40}|git\/trees\/[0-9a-f]{40}\?recursive=1|contents\/index\.html\?ref=[0-9a-f]{40})$/;
-const FILE = /^(index\.html|images\/[\w-]+\.\w+|media\/[\w-]+\.mp4)$/;
+const FILE = /^(index\.html|images\/[\w-]+\.\w+|media\/[\w-]+\.mp4|n\/[\w-]+\.(html|jpg|ics))$/;
 async function allowed(method, path, q) {
   if (method === 'GET') return GETS.test(path) ? { ok: 1 } : null;
   if (method === 'POST' && path === '/git/blobs') return { ok: 1, body: q.body };
