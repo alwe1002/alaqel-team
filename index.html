@@ -221,6 +221,8 @@ const con=c=>`<div class="con"><p>إنا لله وإنا إليه راجعون</
 /* التطبيق: تثبيت الموقع على شاشة الهاتف */
 let ask=null;const inApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const hid=v=>{try{return v?localStorage.setItem('alaqel-app','1'):localStorage.getItem('alaqel-app')}catch{return null}};
+/* تحديث الصفحة يعيد إلى واجهة الشعار، إلا داخل خبر مفتوح أو لوحة الإدارة */
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'&&!/^#(post-|admin)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(location.hash==='#app')view()});
 addEventListener('appinstalled',()=>{ask=null;hid(1);view();note('تم تثبيت التطبيق. تجده على شاشة هاتفك.')});
 const install=async()=>{if(ios){iosSheet();return}if(!ask){location.hash='app';return}const a=ask;ask=null;a.prompt();await a.userChoice;view()};
